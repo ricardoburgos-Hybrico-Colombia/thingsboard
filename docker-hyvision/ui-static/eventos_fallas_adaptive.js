@@ -578,6 +578,15 @@ self.onDataUpdated = function() {
   if (telemetry['pbd_matrix_json']) {
     try {
       pbdMatrix = typeof telemetry['pbd_matrix_json'] === 'string' ? JSON.parse(telemetry['pbd_matrix_json']) : telemetry['pbd_matrix_json'];
+      // Corrección Gaori: la fuente de telemetría entrega los registros
+      // PBD-11 y PBD-12 intercambiados; se normalizan antes de evaluar alarmas.
+      if (pbdMatrix && typeof pbdMatrix === 'object' &&
+          Object.prototype.hasOwnProperty.call(pbdMatrix, 'PBD-11') &&
+          Object.prototype.hasOwnProperty.call(pbdMatrix, 'PBD-12')) {
+        var tmpPbd = pbdMatrix['PBD-11'];
+        pbdMatrix['PBD-11'] = pbdMatrix['PBD-12'];
+        pbdMatrix['PBD-12'] = tmpPbd;
+      }
     } catch(e) {}
   }
 
