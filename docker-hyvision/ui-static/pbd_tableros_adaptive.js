@@ -173,6 +173,14 @@ self.onDataUpdated = function() {
   }
 
   if (rawMatrix && typeof rawMatrix === 'object') {
+    // Corrección Gaori: la fuente de telemetría entrega los registros
+    // PBD-11 y PBD-12 intercambiados; se normalizan al mostrarlos.
+    if (Object.prototype.hasOwnProperty.call(rawMatrix, 'PBD-11') &&
+        Object.prototype.hasOwnProperty.call(rawMatrix, 'PBD-12')) {
+      var tmpPbd = rawMatrix['PBD-11'];
+      rawMatrix['PBD-11'] = rawMatrix['PBD-12'];
+      rawMatrix['PBD-12'] = tmpPbd;
+    }
     self.pbdMatrix = rawMatrix;
     self.renderDropdownList(container);
   }
